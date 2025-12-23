@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Library</title>
+</head>
+<body>
+
+<h2>Library Books</h2>
+<button onclick="loadBooks()">Load Books</button>
+<ul id="list"></ul>
+
+<script>
+function loadBooks() {
+  fetch('http://localhost:3000/books')
+    .then(res => res.json())
+    .then(data => {
+      const list = document.getElementById('list');
+      list.innerHTML = '';
+      data.forEach(b => {
+        const li = document.createElement('li');
+        li.textContent = b.title + ' - ' + b.author;
+        list.appendChild(li);
+      });
+    })
+    .catch(err => console.error(err));
+}
+</script>
+
+</body>
+</html>

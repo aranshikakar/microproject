@@ -1,0 +1,48 @@
+version: "3.8"
+
+services:
+  mongodb:
+    image: mongo:6
+    container_name: library-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  book-service:
+    build: ./book-service
+    container_name: book-service
+    ports:
+      - "3001:3001"
+    depends_on:
+      - mongodb
+    environment:
+      - MONGO_URL=mongodb://mongodb:27017/bookdb
+
+  member-service:
+    build: ./member-service
+    container_name: member-service
+    ports:
+      - "3002:3002"
+    depends_on:
+      - mongodb
+    environment:
+      - MONGO_URL=mongodb://mongodb:27017/memberdb
+
+  issue-service:
+    build: ./issue-service
+    container_name: issue-service
+    ports:
+      - "3003:3003"
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "3000:3000"
+    depends_on:
+      - book-service
+      - member-service
+
+volumes:
+  mongo_data:
